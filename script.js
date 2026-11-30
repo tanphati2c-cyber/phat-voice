@@ -951,3 +951,65 @@ document.querySelectorAll('.studio-section').forEach(section => {
     if (img.complete) mark(); else img.addEventListener("load", mark, { once: true });
   });
 })();
+
+// Journey timeline: draw a small waveform clip for each year and run the
+// playhead once when the section scrolls into view.
+(() => {
+  const line = document.querySelector(".journey-line");
+  if (!line) return;
+  const stops = Array.from(line.querySelectorAll(".journey-year"));
+  stops.forEach((btn, n) => {
+    const clip = document.createElement("span");
+    clip.className = "journey-clip";
+    clip.setAttribute("aria-hidden", "true");
+    clip.style.setProperty("--n", n);
+    const loud = 0.3 + (n / Math.max(1, stops.length - 1)) * 0.7;
+    for (let i = 0; i < 28; i++) {
+      const bar = document.createElement("i");
+      const wobble = Math.abs(Math.sin((i + 1) * 12.9898 + (n + 1) * 78.233) * 43758.5453) % 1;
+      const envelope = Math.sin(Math.PI * (i + 0.5) / 28) * 0.6 + 0.4;
+      bar.style.setProperty("--h", Math.max(8, Math.round((0.2 + wobble * 0.8) * envelope * loud * 100)) + "%");
+      clip.appendChild(bar);
+    }
+    btn.querySelector(".journey-date").after(clip);
+  });
+  // Scroll-linked playback: the playhead and the lit bars follow the scroll
+  // position, so scrolling back rewinds the track.
+  const clips = stops.map((btn) => Array.from(btn.querySelectorAll(".journey-clip i")));
+  const items = stops.map((btn) => btn.closest(".journey-stop"));
+  const narrow = matchMedia("(max-width: 900px)");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const lit = clips.map(() => -1);
+  const paint = () => {
+    const vh = innerHeight;
+    let fracs;
+    if (still.matches) {
+      fracs = clips.map(() => 1);
+      line.style.setProperty("--head", 0);
+    } else if (narrow.matches) {
+      fracs = stops.map((btn) => { const r = btn.getBoundingClientRect(); return clamp((vh * 0.85 - r.top) / (r.height + vh * 0.25)); });
+      line.style.setProperty("--head", 0);
+    } else {
+      const r = line.getBoundingClientRect();
+      const p = clamp((vh * 0.82 - r.top) / (vh * 0.5));
+      line.style.setProperty("--p", p.toFixed(4));
+      line.style.setProperty("--head", p > 0 ? 1 : 0);
+      fracs = clips.map((_, n) => clamp(p * clips.length - n));
+    }
+    fracs.forEach((f, n) => {
+      const count = Math.round(f * clips[n].length);
+      if (count === lit[n]) return;
+      lit[n] = count;
+      clips[n].forEach((bar, i) => bar.classList.toggle("on", i < count));
+    });
+    let current = -1;
+    lit.forEach((c, n) => { if (c > 0 && c < clips[n].length) current = n; });
+    items.forEach((item, n) => item.classList.toggle("is-current", n === current));
+  };
+  let queued = false;
+  const request = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; paint(); }); } };
+  addEventListener("scroll", request, { passive: true });
+  addEventListener("resize", request);
+  paint();
+})();
