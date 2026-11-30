@@ -2041,3 +2041,4 @@ p, li, dd, figcaption { text-wrap: pretty; }
 @media (max-width: 899px) {
   .journey-roles { grid-column: 2; margin-top: 10px; }
 }
+.journey-role-mark { display: grid; place-items: center; border: 0; background: color-mix(in srgb, var(--wine) 12%, transparent); color: var(--wine); font-style: normal; font-weight: 600; font-size: 13px; letter-spacing: .04em; }
