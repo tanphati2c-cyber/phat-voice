@@ -1013,3 +1013,28 @@ document.querySelectorAll('.studio-section').forEach(section => {
   addEventListener("resize", request);
   paint();
 })();
+
+// Journey v3: reveal each chapter once, and fill the rail as the reader scrolls.
+(() => {
+  const list = document.querySelector(".career");
+  if (!list) return;
+  const items = Array.from(list.querySelectorAll(".career-item"));
+  list.classList.add("is-ready");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -12% 0px" });
+  items.forEach((item) => io.observe(item));
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    const mark = innerHeight * 0.55;
+    const r = list.getBoundingClientRect();
+    const fill = Math.min(1, Math.max(0, (mark - r.top) / r.height));
+    list.style.setProperty("--fill", fill.toFixed(4));
+    items.forEach((item) => item.classList.toggle("is-active", item.getBoundingClientRect().top + 70 < mark));
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  paint();
+})();
