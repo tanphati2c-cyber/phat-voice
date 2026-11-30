@@ -973,13 +973,43 @@ document.querySelectorAll('.studio-section').forEach(section => {
     }
     btn.querySelector(".journey-date").after(clip);
   });
-  const play = () => {
-    line.classList.add("is-played");
-    setTimeout(() => line.classList.add("is-done"), 2600);
+  // Scroll-linked playback: the playhead and the lit bars follow the scroll
+  // position, so scrolling back rewinds the track.
+  const clips = stops.map((btn) => Array.from(btn.querySelectorAll(".journey-clip i")));
+  const items = stops.map((btn) => btn.closest(".journey-stop"));
+  const narrow = matchMedia("(max-width: 900px)");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const lit = clips.map(() => -1);
+  const paint = () => {
+    const vh = innerHeight;
+    let fracs;
+    if (still.matches) {
+      fracs = clips.map(() => 1);
+      line.style.setProperty("--head", 0);
+    } else if (narrow.matches) {
+      fracs = stops.map((btn) => { const r = btn.getBoundingClientRect(); return clamp((vh * 0.85 - r.top) / (r.height + vh * 0.25)); });
+      line.style.setProperty("--head", 0);
+    } else {
+      const r = line.getBoundingClientRect();
+      const p = clamp((vh * 0.82 - r.top) / (vh * 0.5));
+      line.style.setProperty("--p", p.toFixed(4));
+      line.style.setProperty("--head", p > 0 ? 1 : 0);
+      fracs = clips.map((_, n) => clamp(p * clips.length - n));
+    }
+    fracs.forEach((f, n) => {
+      const count = Math.round(f * clips[n].length);
+      if (count === lit[n]) return;
+      lit[n] = count;
+      clips[n].forEach((bar, i) => bar.classList.toggle("on", i < count));
+    });
+    let current = -1;
+    lit.forEach((c, n) => { if (c > 0 && c < clips[n].length) current = n; });
+    items.forEach((item, n) => item.classList.toggle("is-current", n === current));
   };
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { play(); return; }
-  const io = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) { play(); io.disconnect(); }
-  }, { threshold: 0.45 });
-  io.observe(line);
+  let queued = false;
+  const request = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; paint(); }); } };
+  addEventListener("scroll", request, { passive: true });
+  addEventListener("resize", request);
+  paint();
 })();
