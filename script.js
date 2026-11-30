@@ -1038,3 +1038,35 @@ document.querySelectorAll('.studio-section').forEach(section => {
   addEventListener("resize", queue);
   paint();
 })();
+
+// Journey headline: pop words in one by one, then sweep a highlighter under the last line.
+(() => {
+  const h = document.querySelector(".journey-intro h2");
+  if (!h || h.dataset.popped) return;
+  h.dataset.popped = "1";
+  const lines = h.innerHTML.split(/<br\s*\/?>/i);
+  let i = 0;
+  h.innerHTML = lines.map((line, n) => {
+    const words = line.trim().split(/\s+/).map((w) => `<span class="pop-word" style="--i:${i++}">${w}</span>`).join(" ");
+    return n === lines.length - 1 ? `<span class="hl-sweep" style="--d:${i * 90 + 250}ms">${words}</span>` : words;
+  }).join("<br>");
+  new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { h.classList.add("is-popped"); o.disconnect(); } }), { threshold: 0.4 }).observe(h);
+})();
+
+// Journey years count up from the previous milestone when they scroll in.
+(() => {
+  const nums = Array.from(document.querySelectorAll(".career-num"));
+  if (!nums.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const years = nums.map((el) => +el.textContent);
+  nums.forEach((el, n) => {
+    const to = years[n], from = n ? years[n - 1] : to - 8;
+    el.dataset.to = to; el.dataset.from = from; el.textContent = from;
+  });
+  const run = (el) => {
+    const to = +el.dataset.to, from = +el.dataset.from, t0 = performance.now(), dur = 900;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { rootMargin: "0px 0px -15% 0px" });
+  nums.forEach((el) => io.observe(el));
+})();
