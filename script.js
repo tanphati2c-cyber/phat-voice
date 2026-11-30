@@ -951,3 +951,35 @@ document.querySelectorAll('.studio-section').forEach(section => {
     if (img.complete) mark(); else img.addEventListener("load", mark, { once: true });
   });
 })();
+
+// Journey timeline: draw a small waveform clip for each year and run the
+// playhead once when the section scrolls into view.
+(() => {
+  const line = document.querySelector(".journey-line");
+  if (!line) return;
+  const stops = Array.from(line.querySelectorAll(".journey-year"));
+  stops.forEach((btn, n) => {
+    const clip = document.createElement("span");
+    clip.className = "journey-clip";
+    clip.setAttribute("aria-hidden", "true");
+    clip.style.setProperty("--n", n);
+    const loud = 0.3 + (n / Math.max(1, stops.length - 1)) * 0.7;
+    for (let i = 0; i < 28; i++) {
+      const bar = document.createElement("i");
+      const wobble = Math.abs(Math.sin((i + 1) * 12.9898 + (n + 1) * 78.233) * 43758.5453) % 1;
+      const envelope = Math.sin(Math.PI * (i + 0.5) / 28) * 0.6 + 0.4;
+      bar.style.setProperty("--h", Math.max(8, Math.round((0.2 + wobble * 0.8) * envelope * loud * 100)) + "%");
+      clip.appendChild(bar);
+    }
+    btn.querySelector(".journey-date").after(clip);
+  });
+  const play = () => {
+    line.classList.add("is-played");
+    setTimeout(() => line.classList.add("is-done"), 2600);
+  };
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { play(); return; }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { play(); io.disconnect(); }
+  }, { threshold: 0.45 });
+  io.observe(line);
+})();
