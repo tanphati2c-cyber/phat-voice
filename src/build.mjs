@@ -331,7 +331,22 @@ for (const L of ['en', 'vi']) {
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, render(L));
 }
-writeFileSync(join(root, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ngô Tấn Phát</title>
+// Link previews (Zalo, Messenger, Facebook) read this page without running the redirect, so it carries its own card.
+const RV = S.vi;
+writeFileSync(join(root, 'index.html'), `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(RV.title)}</title>
+<meta name="description" content="${esc(RV.desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ngotanphat.com/">
+<meta property="og:site_name" content="Ngô Tấn Phát">
+<meta property="og:title" content="${esc(RV.title)}">
+<meta property="og:description" content="${esc(RV.desc)}">
+<meta property="og:image" content="https://ngotanphat.com/assets/images/share/${RV.ogImage}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta http-equiv="refresh" content="0; url=en/"><link rel="canonical" href="https://ngotanphat.com/en/">
 <script>location.replace((navigator.language||'').toLowerCase().startsWith('vi')?'vi/':'en/')</script></head>
 <body style="background:#0B0D0B;color:#EEE6D8;font-family:system-ui"><p><a href="en/" style="color:inherit">English</a> · <a href="vi/" style="color:inherit">Tiếng Việt</a></p></body></html>
