@@ -270,6 +270,21 @@
   }
   addEventListener('scroll', folio, { passive: true }); folio();
 
+  /* ------------------------------------------- WhatsApp: open the app -- */
+  // On phones, try the app scheme first; if nothing takes over within ~1.2s, fall back to wa.me.
+  $$('a[href^="https://wa.me/"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+      e.preventDefault();
+      var phone = a.getAttribute('href').split('/').pop(), web = a.href, gone = false;
+      function hide() { gone = true; }
+      document.addEventListener('visibilitychange', hide, { once: true });
+      addEventListener('pagehide', hide, { once: true });
+      location.href = 'whatsapp://send?phone=' + phone;
+      setTimeout(function () { if (!gone && !document.hidden) location.href = web; }, 1200);
+    });
+  });
+
   /* --------------------------------------------------------------- form -- */
   var form = $('[data-book]');
   form.addEventListener('submit', function (e) {
