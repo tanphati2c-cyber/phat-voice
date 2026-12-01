@@ -378,3 +378,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .screen__bar button { background: none; border: 1px solid var(--sc-hairline-strong); color: var(--sc-ink); border-radius: 999px; padding: .4rem 1rem; cursor: pointer; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 560px) {
+  .contact { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sc-2); }
+  .contact a { font-size: 0.6rem; letter-spacing: .04em; text-align: center; }
+  .contact svg { width: 2.75rem; height: 2.75rem; padding: .72rem; }
+}
