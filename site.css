@@ -35,15 +35,15 @@
   src: url("../assets/fonts/be-vietnam-pro-latin-500-normal.woff2") format("woff2"); }
 
 :root {
-  --sc-canvas:     #0B0D0B;
-  --sc-surface:    #131713;
-  --sc-ink:        #EEE6D8;
-  --sc-ink-soft:   #A8A090;
-  --sc-accent:     #C63A30;
+  --sc-canvas:     #131613;
+  --sc-surface:    #1C211C;
+  --sc-ink:        #F3ECE0;
+  --sc-ink-soft:   #C6BEAE;
+  --sc-accent:     #D2453A;
   --sc-accent-ink: #FBF6EE;
-  --oxblood:       #4A1311;
+  --oxblood:       #6E1D19;
   --oxblood-ink:   #F3E7DA;
-  --ink-faint:     #6E685D;
+  --ink-faint:     #998F81;
   --sc-font-display: "Noto Serif Display", "Iowan Old Style", Georgia, serif;
   --sc-font-text:    "Be Vietnam Pro", system-ui, sans-serif;
   --sc-shadow-color: 120 14% 2%;
@@ -51,7 +51,7 @@
   --sc-r-sm: 2px;
 }
 
-body { font-weight: 300; letter-spacing: 0.005em; line-height: 1.68; }
+body { font-weight: 400; letter-spacing: 0.005em; line-height: 1.68; }
 body.has-bar { padding-bottom: var(--bar-h); }
 h1, h2, h3 { margin: 0; font-weight: 400; }
 p { margin: 0; }
@@ -396,3 +396,33 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 html { -webkit-tap-highlight-color: transparent; }
 summary:focus:not(:focus-visible), button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
 .btn-line:active, .more summary:active, .contact a:active { opacity: .6; }
+
+/* ---------------------------------------------- readability + end card -- */
+/* Feedback round 1: small grey type sank into the dark on phones. Lift the
+   floor of the type scale, open the long empty pins, frame the booking form. */
+.form { background: var(--sc-surface); border: 1px solid var(--sc-hairline-strong); border-radius: 6px; padding: clamp(1.25rem, 3vw, 2.25rem); }
+.field input, .field select, .field textarea { background: color-mix(in oklab, var(--sc-canvas) 70%, transparent); border: 1px solid var(--sc-hairline-strong); border-radius: 4px; padding: .7rem .8rem; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--sc-ink); }
+.field label, .field legend { color: var(--sc-ink); }
+
+@media (max-width: 760px) {
+  :root {
+    --sc-t-xs: 0.84rem;
+    --sc-t-sm: 0.95rem;
+    --sc-t-base: 1.06rem;
+  }
+  /* Pinned acts hold a still frame on phones; keep the hold short so no screen goes empty. */
+  #title { height: 125vh !important; }
+  #listen { height: 150vh !important; }
+  .inter { min-height: 62svh; padding-block: var(--sc-8); }
+  .inter--short { min-height: 50svh; }
+  .credits, .method { padding-top: var(--sc-8); }
+  .credits__lede { margin-bottom: var(--sc-7); }
+  .more .roll .what { font-size: var(--sc-t-sm); }
+  .reel__meta small { font-size: .72rem; }
+  .contact a { font-size: 0.66rem; }
+}
+@media (max-width: 760px) {
+  .credits--spots { padding-bottom: var(--sc-7); }
+  .credits__lede { margin-top: 0; }
+}
