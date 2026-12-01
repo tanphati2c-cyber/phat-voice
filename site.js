@@ -290,8 +290,20 @@
       'Language: ' + fd.get('lang'), 'Deadline: ' + (fd.get('when') || '-'), '', String(fd.get('msg'))
     ].join('\n');
     var subj = 'Voice project · ' + fd.get('type') + ' · ' + fd.get('name');
-    location.href = 'mailto:' + form.getAttribute('data-to') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
-    $('.form__ok', form).textContent = form.getAttribute('data-ok');
+    var okEl = $('.form__ok', form), btn = $('button[type="submit"]', form) || $('button', form);
+    function viaMail(msg) {
+      okEl.textContent = msg || '';
+      location.href = 'mailto:' + form.getAttribute('data-to') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    }
+    if (!form.action || !window.fetch) { viaMail(form.getAttribute('data-ok')); return; }
+    fd.append('_subject', subj);
+    fd.append('_replyto', fd.get('email'));
+    if (btn) btn.disabled = true;
+    okEl.textContent = form.getAttribute('data-sending');
+    fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); okEl.textContent = form.getAttribute('data-ok'); })
+      .catch(function () { viaMail(form.getAttribute('data-fail')); })
+      .then(function () { if (btn) btn.disabled = false; });
   });
   ['name', 'email', 'msg'].forEach(function (id) {
     $('#f-' + id).addEventListener('input', function () { var f = this.closest('.field'); f.removeAttribute('data-error'); $('#e-' + id).textContent = ''; this.removeAttribute('aria-invalid'); });

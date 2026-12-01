@@ -8,7 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const S = JSON.parse(readFileSync(join(root, 'src/strings.json'), 'utf8'));
 const D = JSON.parse(readFileSync(join(root, 'src/data.json'), 'utf8'));
 const M = JSON.parse(readFileSync(join(root, 'src/metro.json'), 'utf8'));
-const PHONE = { show: '+84 362 947 507', tel: '+84362947507', local: '0362947507', wa: '84362947507' };
+const PHONE = { show: '+84 362 947 507', tel: '+84362947507', local: '84362947507', wa: '84362947507' };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -270,7 +270,7 @@ function render(L) {
         </ul>
         <p class="end__mail"><a href="tel:${PHONE.tel}">${PHONE.show}</a><br><a href="mailto:${M.email}">${M.email}</a></p>
       </div>
-      <form class="form" data-book novalidate data-to="${M.email}" data-err-name="${esc(s.fErrName)}" data-err-email="${esc(s.fErrEmail)}" data-err-msg="${esc(s.fErrMsg)}" data-ok="${esc(s.fOk)}" data-sc-in>
+      <form class="form" data-book novalidate action="https://formspree.io/f/xqpqjjow" method="POST" data-to="${M.email}" data-sending="${esc(s.fSending)}" data-fail="${esc(s.fFail)}" data-err-name="${esc(s.fErrName)}" data-err-email="${esc(s.fErrEmail)}" data-err-msg="${esc(s.fErrMsg)}" data-ok="${esc(s.fOk)}" data-sc-in>
         <div class="field"><label for="f-name">${s.fName}</label><input id="f-name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></div>
         <div class="field"><label for="f-email">${s.fEmail}</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
         <div class="field"><label for="f-type">${s.fType}</label><select id="f-type" name="type">${types}</select></div>

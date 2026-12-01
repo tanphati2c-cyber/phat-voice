@@ -68,17 +68,19 @@
     "fMsg": "About the project",
     "fMsgPh": "Script length, where it will run, any reference you like.",
     "fSend": "Book a project",
-    "fNote": "Sends from your own email app. Nothing is stored on this site.",
+    "fNote": "Goes straight to my inbox. I reply with a quote.",
     "fErrName": "Add your name.",
     "fErrEmail": "Add an email I can reply to.",
     "fErrMsg": "A line about the project helps me quote.",
-    "fOk": "Your brief is ready in your email app. If it did not open, write to tanphatngo@hotmail.com.",
+    "fOk": "Sent. Thank you — I will reply with a quote soon.",
     "terms": "48-hour delivery · Two revisions included",
     "footRights": "© 2026 Ngô Tấn Phát",
     "heroAlt": "Ngô Tấn Phát at the microphone, wearing headphones, in a dim studio",
     "titlesNote": "Official English titles and character names. Vietnamese productions keep their original title where no English title was released.",
     "more": "{n} more",
-    "footRole": "Voice Director at Đạt Phi Media. Voice coach at Đạt Phi Academy."
+    "footRole": "Voice Director at Đạt Phi Media. Voice coach at Đạt Phi Academy.",
+    "fSending": "Sending…",
+    "fFail": "It did not go through, so your email app is opening with the brief instead."
   },
   "vi": {
     "htmlLang": "vi",
@@ -149,16 +151,18 @@
     "fMsg": "Về dự án",
     "fMsgPh": "Độ dài kịch bản, nơi phát sóng, tham chiếu bạn thích.",
     "fSend": "Đặt dự án",
-    "fNote": "Gửi bằng ứng dụng email của bạn. Trang này không lưu gì cả.",
+    "fNote": "Gửi thẳng vào hộp thư của tôi. Tôi sẽ trả lời kèm báo giá.",
     "fErrName": "Hãy điền tên của bạn.",
     "fErrEmail": "Hãy điền email để tôi trả lời.",
     "fErrMsg": "Một dòng về dự án giúp tôi báo giá.",
-    "fOk": "Brief đã sẵn trong ứng dụng email của bạn. Nếu ứng dụng không mở, hãy gửi tới tanphatngo@hotmail.com.",
+    "fOk": "Đã gửi. Cảm ơn bạn, tôi sẽ sớm trả lời kèm báo giá.",
     "terms": "Giao file trong 48 giờ · Bao gồm hai lần chỉnh sửa",
     "footRights": "© 2026 Ngô Tấn Phát",
     "heroAlt": "Ngô Tấn Phát đứng trước micro, đeo tai nghe, trong phòng thu tối",
     "titlesNote": "Tên phim và tên nhân vật theo bản phát hành tại Việt Nam.",
     "more": "Thêm {n} vai",
-    "footRole": "Đạo diễn lồng tiếng tại Đạt Phi Media. Giảng viên luyện giọng tại Đạt Phi Academy."
+    "footRole": "Đạo diễn lồng tiếng tại Đạt Phi Media. Giảng viên luyện giọng tại Đạt Phi Academy.",
+    "fSending": "Đang gửi…",
+    "fFail": "Chưa gửi được, nên ứng dụng email của bạn sẽ mở kèm brief."
   }
 }
