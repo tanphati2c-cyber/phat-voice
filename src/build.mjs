@@ -211,7 +211,7 @@ function render(L) {
         <div class="block__h" data-sc-in><h3>${s.rolesH}</h3></div>
         <div class="groups" data-sc-in>
           ${groups}
-          <p class="titles-note">${s.titlesNote}</p>
+          ${s.titlesNote ? `<p class="titles-note">${s.titlesNote}</p>` : ''}
         </div>
       </div>
 
