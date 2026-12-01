@@ -193,6 +193,7 @@ a { color: inherit; }
 
 /* ---------------------------------------------------------------- credits -- */
 .credits { padding: var(--sc-section) var(--sc-gutter); }
+.credits--spots { padding-top: var(--sc-8); }
 .credits__wrap { max-width: var(--sc-maxw); margin: 0 auto; }
 .credits__lede { color: var(--sc-ink-soft); max-width: 40ch; margin-bottom: var(--sc-9); }
 .block { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sc-7); padding-top: var(--sc-6); border-top: 1px solid var(--sc-hairline); }

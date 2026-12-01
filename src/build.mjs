@@ -184,6 +184,18 @@ function render(L) {
     </div>
   </section>
 
+  <!-- 3b · COMMERCIALS. Keep listening: more reads right after the demo. -->
+  <section class="credits credits--spots" id="spots" data-chapter="${esc(s.chListen)}" data-sc-act="flow">
+    <div class="credits__wrap">
+      <div class="block">
+        <div class="block__h" data-sc-in><h3>${s.adsH}</h3><p>${s.adsNote}</p></div>
+        <ul class="spots" data-sc-in data-sc-stagger="50">
+            ${spots}
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- 4 · INTERTITLE. Breath, from listening to proof. -->
   <section class="inter inter--short" id="work" data-chapter="${esc(s.chWork)}" data-sc-act="flow" aria-label="${esc(s.inter2)}">
     <h2 data-sc-reveal="left" data-sc-reveal-at="0.2 0.55">${s.inter2}</h2>
@@ -206,13 +218,6 @@ function render(L) {
         <div class="block__h" data-sc-in><h3>${s.directH}</h3><p>${s.directNote}</p></div>
         <ul class="roll" data-sc-in data-sc-stagger="60">
             ${directed}
-        </ul>
-      </div>
-
-      <div class="block" id="spots">
-        <div class="block__h" data-sc-in><h3>${s.adsH}</h3><p>${s.adsNote}</p></div>
-        <ul class="spots" data-sc-in data-sc-stagger="50">
-            ${spots}
         </ul>
       </div>
 

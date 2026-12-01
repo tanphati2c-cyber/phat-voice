@@ -262,7 +262,7 @@
     secs.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) on = s; });
     var key = null;
     if (on) {
-      if (on.id === 'listen' || (on.previousElementSibling && on.nextElementSibling && on.nextElementSibling.id === 'listen')) key = 'listen';
+      if (on.id === 'listen' || on.id === 'spots' || (on.previousElementSibling && on.nextElementSibling && on.nextElementSibling.id === 'listen')) key = 'listen';
       else if (on.id === 'work' || on.classList.contains('credits')) key = 'work';
       else if (on.id === 'method') key = 'method';
     }
