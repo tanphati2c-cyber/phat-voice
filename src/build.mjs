@@ -134,7 +134,7 @@ function render(L) {
       <div class="title__floor" aria-hidden="true"></div>
       <a class="title__lang" href="${s.altLangHref}" hreflang="${other}" lang="${other}">${s.altLangLabel}</a>
       <div class="title__copy" data-sc-cue="0 0.62 0">
-        <p class="title__role">${s.heroRole}</p>
+        <p class="title__role">${s.heroRole.split(' · ').map((r) => `<span class="nw">${r}</span>`).join('<span class="sep" aria-hidden="true"> · </span>')}</p>
         <p class="title__line">${s.heroLine}</p>
         <a class="title__listen" href="#listen"><i aria-hidden="true"></i>${s.heroListen}</a>
       </div>
@@ -211,7 +211,7 @@ function render(L) {
         <div class="block__h" data-sc-in><h3>${s.rolesH}</h3></div>
         <div class="groups" data-sc-in>
           ${groups}
-          <p class="titles-note">${s.titlesNote}</p>
+          ${s.titlesNote ? `<p class="titles-note">${s.titlesNote}</p>` : ''}
         </div>
       </div>
 
