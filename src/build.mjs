@@ -147,7 +147,7 @@ function render(L) {
 
   <!-- 2 · INTERTITLE. Authored silence before the peak. -->
   <section class="inter" data-chapter="${esc(s.chListen)}" data-sc-act="flow" aria-label="${esc(s.inter1)}">
-    <h2 data-sc-reveal="up" data-sc-reveal-at="0.18 0.5">${s.inter1}</h2>
+    <h2 data-sc-reveal="up" data-sc-reveal-at="0.1 0.38">${s.inter1}</h2>
   </section>
 
   <!-- 3 · SCREENING ROOM. The peak. One voice, two languages. -->
@@ -203,7 +203,7 @@ function render(L) {
 
   <!-- 4 · INTERTITLE. Breath, from listening to proof. -->
   <section class="inter inter--short" id="work" data-chapter="${esc(s.chWork)}" data-sc-act="flow" aria-label="${esc(s.inter2)}">
-    <h2 data-sc-reveal="left" data-sc-reveal-at="0.2 0.55">${s.inter2}</h2>
+    <h2 data-sc-reveal="left" data-sc-reveal-at="0.1 0.4">${s.inter2}</h2>
   </section>
 
   <!-- 5 · CREDITS. Respect. End-credits roll. -->
