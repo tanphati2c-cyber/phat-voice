@@ -270,6 +270,48 @@
   }
   addEventListener('scroll', folio, { passive: true }); folio();
 
+  /* ------------------------------------------ the page types itself -- */
+  // The three marked lines type at once, at one shared speed set so the longest
+  // line lands in about 2.6s. Each line then gets its red-pen marks.
+  (function () {
+    var page = $('.page');
+    if (!page || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    var lines = $$('.page__line', page).map(function (line) {
+      var nodes = [], w = document.createTreeWalker(line, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) { return n.parentNode.closest('.page__note') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+      });
+      while (w.nextNode()) nodes.push({ n: w.currentNode, t: w.currentNode.nodeValue });
+      var total = nodes.reduce(function (s, x) { return s + x.t.length; }, 0);
+      return { el: line, nodes: nodes, total: total };
+    });
+    var longest = Math.max.apply(null, lines.map(function (l) { return l.total; }));
+    var perChar = Math.max(16, Math.min(32, 2600 / longest));
+    page.classList.add('is-typing');
+    lines.forEach(function (l) { l.nodes.forEach(function (x) { x.n.nodeValue = ''; }); });
+    var caret = document.createElement('span'); caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true');
+    function run() {
+      var t0 = performance.now(), done = 0;
+      lines.forEach(function (l) { l.shown = 0; });
+      (function tick(now) {
+        var k = Math.floor((now - t0) / perChar), last = null;
+        lines.forEach(function (l) {
+          if (l.shown >= l.total) return;
+          var want = Math.min(k, l.total), left = want;
+          l.nodes.forEach(function (x) { var take = Math.min(left, x.t.length); x.n.nodeValue = x.t.slice(0, take); left -= take; if (take > 0 && take <= x.t.length) last = x.n; });
+          l.shown = want;
+          if (want >= l.total) { done++; setTimeout(function () { l.el.classList.add('is-marked'); }, 180); }
+        });
+        if (last && last.parentNode) last.parentNode.insertBefore(caret, last.nextSibling);
+        if (done < lines.length) requestAnimationFrame(tick);
+        else setTimeout(function () { caret.remove(); page.classList.remove('is-typing'); }, 900);
+      })(t0);
+    }
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); setTimeout(run, 350); }
+    }, { threshold: 0.35 });
+    io.observe(page);
+  })();
+
   /* ------------------------------------------- WhatsApp: open the app -- */
   // On phones, try the app scheme first; if nothing takes over within ~1.2s, fall back to wa.me.
   $$('a[href^="https://wa.me/"]').forEach(function (a) {
