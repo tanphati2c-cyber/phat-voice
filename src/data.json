@@ -1,0 +1,564 @@
+{
+  "groups": [
+    {
+      "id": "films",
+      "en": "Feature films",
+      "vi": "Phim điện ảnh",
+      "items": [
+        {
+          "who_vi": "Ram",
+          "who_en": "Rama",
+          "vi": "Ramayana: Khởi nguồn một huyền thoại",
+          "en": "Ramayana: Part 1",
+          "yr": "2026",
+          "top": true
+        },
+        {
+          "who_vi": "Beef Roger Crummchuk",
+          "who_en": "Beef Roger Crummchuk",
+          "vi": "Hexed",
+          "en": "Hexed",
+          "yr": "2026",
+          "top": true
+        },
+        {
+          "who_vi": "Jackson Storm",
+          "who_en": "Jackson Storm",
+          "vi": "Vương quốc xe hơi 3",
+          "en": "Cars 3",
+          "yr": "2017",
+          "top": true
+        },
+        {
+          "who_vi": "Quý Hợi",
+          "who_en": "Hitpig",
+          "vi": "Phi vụ nghìn cân",
+          "en": "Hitpig!",
+          "yr": "2025",
+          "top": true
+        },
+        {
+          "who_vi": "Mane",
+          "who_en": "Mane Attraction",
+          "vi": "Tuyển thủ dê: Mùi vị chiến thắng",
+          "en": "GOAT",
+          "yr": "2026",
+          "top": true
+        },
+        {
+          "who_vi": "Sebastian",
+          "who_en": "Sebastian",
+          "vi": "Đội thám tử cừu: Án mạng lúc nửa đêm",
+          "en": "The Sheep Detectives",
+          "yr": "2026",
+          "top": true
+        },
+        {
+          "who_vi": "Petey",
+          "who_en": "Petey",
+          "vi": "Dog Man",
+          "en": "Dog Man",
+          "yr": "2025",
+          "top": true
+        },
+        {
+          "who_vi": "Cattrick Lynxley",
+          "who_en": "Cattrick Lynxley",
+          "vi": "Phi vụ động trời 2",
+          "en": "Zootopia 2",
+          "yr": "2025",
+          "top": false
+        },
+        {
+          "who_vi": "Gunther",
+          "who_en": "Gunther",
+          "vi": "Elio: Cậu bé đến từ Trái Đất",
+          "en": "Elio",
+          "yr": "2025",
+          "top": false
+        },
+        {
+          "who_vi": "Crunchie",
+          "who_en": "Clemente Gunchie",
+          "vi": "Một bộ phim Minecraft",
+          "en": "A Minecraft Movie",
+          "yr": "2025",
+          "top": false
+        },
+        {
+          "who_vi": "Konnamon Zatto",
+          "who_en": "Konnamon Zatto",
+          "vi": "Ninja Rantaro: Giải cứu quân sư",
+          "en": "Nintama Rantaro: Invincible Master of the Dokutake Ninja",
+          "yr": "2025",
+          "top": false
+        },
+        {
+          "who_vi": "Chuch",
+          "who_en": "Chuch",
+          "vi": "Cưới ma giải hạn",
+          "en": "The Red Envelope",
+          "yr": "2025",
+          "top": false
+        },
+        {
+          "who_vi": "Lục Vân Tiên",
+          "who_en": "Luc Van Tien",
+          "vi": "Lục Vân Tiên: Tuyệt đỉnh kungfu",
+          "en": "Luc Van Tien: Kung Fu Warrior",
+          "yr": "2017",
+          "top": false
+        },
+        {
+          "who_vi": "Hal",
+          "who_en": "Hal",
+          "vi": "The Angry Birds Movie",
+          "en": "The Angry Birds Movie",
+          "yr": "2016",
+          "top": false
+        },
+        {
+          "who_vi": "Buddy",
+          "who_en": "Buddy",
+          "vi": "Đẳng cấp thú cưng",
+          "en": "The Secret Life of Pets",
+          "yr": "2016",
+          "top": false
+        },
+        {
+          "who_vi": "Mike",
+          "who_en": "Mike",
+          "vi": "Đấu trường âm nhạc",
+          "en": "Sing",
+          "yr": "2016",
+          "top": false
+        },
+        {
+          "who_vi": "Mộ Dung Bạch",
+          "who_en": "Mu Rongbai",
+          "vi": "Tây Du Ký lạ truyện",
+          "en": "Surprise",
+          "yr": "2015",
+          "top": false
+        },
+        {
+          "who_vi": "Short Fuse",
+          "who_en": "Short Fuse",
+          "vi": "Những chú chim cánh cụt vùng Madagascar",
+          "en": "Penguins of Madagascar",
+          "yr": "2014",
+          "top": false
+        },
+        {
+          "who_vi": "Johnny",
+          "who_en": "Johnny",
+          "vi": "Phi vụ hạt dẻ",
+          "en": "The Nut Job",
+          "yr": "2014",
+          "top": false
+        },
+        {
+          "who_vi": "Ngũ Long",
+          "who_en": "Wu Long",
+          "vi": "Hoàng Phi Hồng: Bí ẩn một huyền thoại",
+          "en": "Rise of the Legend",
+          "yr": "2014",
+          "top": false
+        }
+      ]
+    },
+    {
+      "id": "series",
+      "en": "Series",
+      "vi": "Phim truyền hình nước ngoài",
+      "items": [
+        {
+          "who_vi": "Dorry",
+          "who_en": "Dorry",
+          "vi": "One Piece",
+          "en": "One Piece",
+          "yr": "2026",
+          "top": true
+        },
+        {
+          "who_vi": "Hagan",
+          "who_en": "Richard Hagan",
+          "vi": "Đặc vụ đêm",
+          "en": "The Night Agent",
+          "yr": "2025",
+          "top": true
+        },
+        {
+          "who_vi": "Lee Do",
+          "who_en": "Lee Do",
+          "vi": "Cò súng",
+          "en": "Trigger",
+          "yr": "2025",
+          "top": true
+        },
+        {
+          "who_vi": "Soo-hyun",
+          "who_en": "Soo-hyun",
+          "vi": "Thần đèn ơi, ước đi",
+          "en": "Genie, Make a Wish",
+          "yr": "2025",
+          "top": true
+        },
+        {
+          "who_vi": "Hong Jae Hun",
+          "who_en": "Hong Jae-hun",
+          "vi": "Trung tâm chăm sóc chấn thương",
+          "en": "The Trauma Code: Heroes on Call",
+          "yr": "2025",
+          "top": true
+        },
+        {
+          "who_vi": "Park Kyeong Nam, Gu Yeong Il",
+          "who_en": "Park Kyeong-nam, Gu Yeong-il",
+          "vi": "Bạn trai theo yêu cầu",
+          "en": "Boyfriend on Demand",
+          "yr": "2026",
+          "top": true
+        },
+        {
+          "who_vi": "Noh Jin Pyo, Jang Kang",
+          "who_en": "Noh Jin-pyo, Jang Kang",
+          "vi": "Tội ác kẻ làm ngơ",
+          "en": "As You Stood By",
+          "yr": "2025",
+          "top": false
+        },
+        {
+          "who_vi": "Seok Hyeon",
+          "who_en": "Seok Hyeon",
+          "vi": "Chó săn công lý",
+          "en": "Bloodhounds",
+          "yr": "2026",
+          "top": false
+        },
+        {
+          "who_vi": "Yeon",
+          "who_en": "Yeon",
+          "vi": "Lời nguyền Đông cung",
+          "en": "The East Palace",
+          "yr": "2026",
+          "top": false
+        },
+        {
+          "who_vi": "Jung Min",
+          "who_en": "Jung Min",
+          "vi": "Báo ứng",
+          "en": "Karma",
+          "yr": "2025",
+          "top": false
+        },
+        {
+          "who_vi": "Michael",
+          "who_en": "Michael",
+          "vi": "Học viện đỏ đen",
+          "en": "Bet",
+          "yr": "2025",
+          "top": false
+        },
+        {
+          "who_vi": "William",
+          "who_en": "William",
+          "vi": "Chuyện nơi thị trấn nhỏ",
+          "en": null,
+          "yr": "2025",
+          "top": false
+        },
+        {
+          "who_vi": "Hạ Liên Ỷ",
+          "who_en": "Hạ Liên Ỷ",
+          "vi": "Khúc liên hoa",
+          "en": null,
+          "yr": "2025",
+          "top": false
+        },
+        {
+          "who_vi": "Đỗ Thuỵ Phong",
+          "who_en": "Đỗ Thuỵ Phong",
+          "vi": "Thế gian tình",
+          "en": null,
+          "yr": "2015",
+          "top": false
+        },
+        {
+          "who_vi": "A Ben",
+          "who_en": "A Ben",
+          "vi": "Phong thuỷ thế gia",
+          "en": null,
+          "yr": "2014",
+          "top": false
+        },
+        {
+          "who_vi": "Ma Đế",
+          "who_en": "Ma Đế",
+          "vi": "Bố đại hoà thượng",
+          "en": null,
+          "yr": "2014",
+          "top": false
+        }
+      ]
+    },
+    {
+      "id": "animation",
+      "en": "Animated series",
+      "vi": "Phim hoạt hình truyền hình",
+      "items": [
+        {
+          "who_vi": "Mojo Jojo",
+          "who_en": "Mojo Jojo",
+          "vi": "The Powerpuff Girls",
+          "en": "The Powerpuff Girls",
+          "yr": "2016",
+          "top": true
+        },
+        {
+          "who_vi": "Kevin Levin",
+          "who_en": "Kevin Levin",
+          "vi": "Ben 10: Ultimate Alien",
+          "en": "Ben 10: Ultimate Alien",
+          "yr": "2017",
+          "top": true
+        },
+        {
+          "who_vi": "Johnny Bravo",
+          "who_en": "Johnny Bravo",
+          "vi": "Johnny Bravo",
+          "en": "Johnny Bravo",
+          "yr": "2016",
+          "top": true
+        },
+        {
+          "who_vi": "Spyro",
+          "who_en": "Spyro",
+          "vi": "Học viện Skylanders",
+          "en": "Skylanders Academy",
+          "yr": "2017",
+          "top": true
+        },
+        {
+          "who_vi": "Spike",
+          "who_en": "Spike",
+          "vi": "The Tom and Jerry Show",
+          "en": "The Tom and Jerry Show",
+          "yr": "2015",
+          "top": false
+        },
+        {
+          "who_vi": "Người Kim Cương",
+          "who_en": "Diamondhead",
+          "vi": "Ben 10",
+          "en": "Ben 10",
+          "yr": "2016",
+          "top": false
+        },
+        {
+          "who_vi": "Dorry",
+          "who_en": "Dorry",
+          "vi": "Lego One Piece",
+          "en": "LEGO One Piece",
+          "yr": "2026",
+          "top": false
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "en": "Vietnamese productions",
+      "vi": "Phim Việt Nam",
+      "items": [
+        {
+          "who_vi": "Đinh Lễ",
+          "who_en": "Dinh Le",
+          "vi": "Bình Ngô đại chiến",
+          "en": "The Pacification of the Wu",
+          "yr": "2020",
+          "top": true
+        },
+        {
+          "who_vi": "Lão Hoè",
+          "who_en": "Lao Hoe",
+          "vi": "Trạng Quỳnh nhí: Truyền thuyết Kim Ngưu (bản miền Nam)",
+          "en": "Little Trang Quynh: The Legend of Kim Nguu (Southern version)",
+          "yr": "2025",
+          "top": true
+        },
+        {
+          "who_vi": "Mộc Thạnh",
+          "who_en": "Moc Thanh",
+          "vi": "Tử chiến thành Đa Bang",
+          "en": "Deadly Battle at Da Bang",
+          "yr": "2018",
+          "top": false
+        },
+        {
+          "who_vi": "Vĩnh Tiến",
+          "who_en": "Vinh Tien",
+          "vi": "Nợ đời vay trả",
+          "en": "Nợ đời vay trả",
+          "yr": "2025",
+          "top": false
+        },
+        {
+          "who_vi": "Ngọc Phùng",
+          "who_en": "Ngoc Phung",
+          "vi": "Trường nội trú",
+          "en": "Trường nội trú",
+          "yr": "2012",
+          "top": false
+        },
+        {
+          "who_vi": "Cu Lượm",
+          "who_en": "Cu Luom",
+          "vi": "Vua sân cỏ",
+          "en": "Vua sân cỏ",
+          "yr": "2009",
+          "top": false
+        },
+        {
+          "who_vi": "Cu Bi",
+          "who_en": "Cu Bi",
+          "vi": "Linh lan trắng",
+          "en": "Linh lan trắng",
+          "yr": "2007",
+          "top": false
+        }
+      ]
+    }
+  ],
+  "directed": [
+    {
+      "vi": "Tiếng yêu này, anh dịch được không?",
+      "en": "Can This Love Be Translated?",
+      "yr": "2026",
+      "where": "Netflix"
+    },
+    {
+      "vi": "Kẹo ngọt tình yêu",
+      "en": "Our Sticky Love",
+      "yr": "2026",
+      "where": "Netflix"
+    },
+    {
+      "vi": "Đặc vụ đêm, mùa 3",
+      "en": "The Night Agent, Season 3",
+      "yr": "2026",
+      "where": "Netflix"
+    },
+    {
+      "vi": "Bạn trai theo yêu cầu",
+      "en": "Boyfriend on Demand",
+      "yr": "2026",
+      "where": "Netflix"
+    },
+    {
+      "vi": "Không nơi đâu bằng nhà mình, Snoopy",
+      "en": "Snoopy Presents: There's No Place Like Home, Snoopy",
+      "yr": "2026",
+      "where": "Apple TV"
+    },
+    {
+      "vi": "Những câu chuyện của Charlie Brown và Snoopy",
+      "en": "The Charlie Brown and Snoopy Show",
+      "yr": "2026",
+      "where": "Apple TV"
+    },
+    {
+      "vi": "Tội ác kẻ làm ngơ",
+      "en": "As You Stood By",
+      "yr": "2025",
+      "where": "Netflix"
+    },
+    {
+      "vi": "Bebefinn Sing-Along Movie: Into the Pinkfong World",
+      "en": "Bebefinn Sing-Along Movie: Into the Pinkfong World",
+      "yr": "2025",
+      "where": "Cinema"
+    }
+  ],
+  "spots": [
+    {
+      "id": "bamboo-airways",
+      "name": "Bamboo Airways",
+      "kind": "TVC",
+      "audio": "bamboo-airways.mp3",
+      "video": "bamboo-airways",
+      "len": 30
+    },
+    {
+      "id": "vivo-y39",
+      "name": "vivo Y39 5G",
+      "kind": "TVC",
+      "audio": "vivo-y39.mp3",
+      "video": "vivo-y39",
+      "len": 49
+    },
+    {
+      "id": "the-coffee-house",
+      "name": "The Coffee House",
+      "kind": "Brand film",
+      "audio": "the-coffee-house.mp3",
+      "video": "the-coffee-house",
+      "len": 139
+    },
+    {
+      "id": "th-true-food",
+      "name": "TH true Food",
+      "kind": "TVC",
+      "audio": "th-true-food.mp3",
+      "video": "th-true-food",
+      "len": 16
+    },
+    {
+      "id": "traveloka",
+      "name": "Traveloka",
+      "kind": "TVC · 9:16",
+      "audio": "traveloka.mp3",
+      "video": "traveloka",
+      "vertical": true,
+      "len": 16
+    },
+    {
+      "id": "sting",
+      "name": "Sting",
+      "kind": "Commercial",
+      "audio": "sting.mp3",
+      "len": 31
+    },
+    {
+      "id": "afic",
+      "name": "AFIC",
+      "kind": "Corporate · English",
+      "audio": "afic-corporate-en.mp3",
+      "len": 55
+    }
+  ],
+  "studios": [
+    "Đạt Phi Media",
+    "BHD",
+    "Đông Nam Production",
+    "HK Film",
+    "Kantana Post Production Vietnam",
+    "Mockingbird Pictures",
+    "Selena Entertainment",
+    "Emotion Seekers",
+    "Fonos"
+  ],
+  "brands": [
+    "Bamboo Airways",
+    "vivo",
+    "OPPO",
+    "Traveloka",
+    "Lazada",
+    "TH true Food",
+    "The Coffee House",
+    "Kinh Đô",
+    "Garuda Food",
+    "LOF Kun",
+    "Sting",
+    "AFIC"
+  ]
+}
