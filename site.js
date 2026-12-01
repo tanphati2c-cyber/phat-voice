@@ -270,6 +270,21 @@
   }
   addEventListener('scroll', folio, { passive: true }); folio();
 
+  /* ------------------------------------------- WhatsApp: open the app -- */
+  // On phones, try the app scheme first; if nothing takes over within ~1.2s, fall back to wa.me.
+  $$('a[href^="https://wa.me/"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+      e.preventDefault();
+      var phone = a.getAttribute('href').split('/').pop(), web = a.href, gone = false;
+      function hide() { gone = true; }
+      document.addEventListener('visibilitychange', hide, { once: true });
+      addEventListener('pagehide', hide, { once: true });
+      location.href = 'whatsapp://send?phone=' + phone;
+      setTimeout(function () { if (!gone && !document.hidden) location.href = web; }, 1200);
+    });
+  });
+
   /* --------------------------------------------------------------- form -- */
   var form = $('[data-book]');
   form.addEventListener('submit', function (e) {
@@ -290,8 +305,20 @@
       'Language: ' + fd.get('lang'), 'Deadline: ' + (fd.get('when') || '-'), '', String(fd.get('msg'))
     ].join('\n');
     var subj = 'Voice project · ' + fd.get('type') + ' · ' + fd.get('name');
-    location.href = 'mailto:' + form.getAttribute('data-to') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
-    $('.form__ok', form).textContent = form.getAttribute('data-ok');
+    var okEl = $('.form__ok', form), btn = $('button[type="submit"]', form) || $('button', form);
+    function viaMail(msg) {
+      okEl.textContent = msg || '';
+      location.href = 'mailto:' + form.getAttribute('data-to') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    }
+    if (!form.action || !window.fetch) { viaMail(form.getAttribute('data-ok')); return; }
+    fd.append('_subject', subj);
+    fd.append('_replyto', fd.get('email'));
+    if (btn) btn.disabled = true;
+    okEl.textContent = form.getAttribute('data-sending');
+    fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); okEl.textContent = form.getAttribute('data-ok'); })
+      .catch(function () { viaMail(form.getAttribute('data-fail')); })
+      .then(function () { if (btn) btn.disabled = false; });
   });
   ['name', 'email', 'msg'].forEach(function (id) {
     $('#f-' + id).addEventListener('input', function () { var f = this.closest('.field'); f.removeAttribute('data-error'); $('#e-' + id).textContent = ''; this.removeAttribute('aria-invalid'); });
