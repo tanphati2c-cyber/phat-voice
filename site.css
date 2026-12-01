@@ -35,15 +35,15 @@
   src: url("../assets/fonts/be-vietnam-pro-latin-500-normal.woff2") format("woff2"); }
 
 :root {
-  --sc-canvas:     #131613;
-  --sc-surface:    #1C211C;
-  --sc-ink:        #F3ECE0;
-  --sc-ink-soft:   #C6BEAE;
-  --sc-accent:     #D2453A;
+  --sc-canvas:     #0B0D0B;
+  --sc-surface:    #131713;
+  --sc-ink:        #EEE6D8;
+  --sc-ink-soft:   #A8A090;
+  --sc-accent:     #C63A30;
   --sc-accent-ink: #FBF6EE;
-  --oxblood:       #6E1D19;
+  --oxblood:       #4A1311;
   --oxblood-ink:   #F3E7DA;
-  --ink-faint:     #998F81;
+  --ink-faint:     #6E685D;
   --sc-font-display: "Noto Serif Display", "Iowan Old Style", Georgia, serif;
   --sc-font-text:    "Be Vietnam Pro", system-ui, sans-serif;
   --sc-shadow-color: 120 14% 2%;
@@ -51,7 +51,7 @@
   --sc-r-sm: 2px;
 }
 
-body { font-weight: 400; letter-spacing: 0.005em; line-height: 1.68; }
+body { font-weight: 300; letter-spacing: 0.005em; line-height: 1.68; }
 body.has-bar { padding-bottom: var(--bar-h); }
 h1, h2, h3 { margin: 0; font-weight: 400; }
 p { margin: 0; }
@@ -66,9 +66,8 @@ a { color: inherit; }
 
 /* ------------------------------------------------------------- title card -- */
 .title { position: relative; }
-/* The hero keeps the photo's own ground (#0B0D0B, sampled from the plate) so the plate's edges never show against the lighter page canvas. */
-.title { --hero-ground: #0B0D0B; background: var(--hero-ground); }
-.title__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--hero-ground); }
+.title { --hero-ground: #0B0D0B; }
+.title__stage { position: relative; height: 100svh; overflow: hidden; background: var(--hero-ground); }
 .plane { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 66% 30%;
   will-change: transform; transition: opacity .6s var(--sc-ease-out); }
 .plane--plate   { transform-origin: 70% 40%; transform: scale(calc(1.02 + var(--sc-p, 0) * 0.07)) translate3d(0, calc(var(--sc-p, 0) * -1.2vh), 0); }
@@ -399,44 +398,55 @@ html { -webkit-tap-highlight-color: transparent; }
 summary:focus:not(:focus-visible), button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
 .btn-line:active, .more summary:active, .contact a:active { opacity: .6; }
 
-/* ---------------------------------------------- readability + end card -- */
-/* Feedback round 1: small grey type sank into the dark on phones. Lift the
-   floor of the type scale, open the long empty pins, frame the booking form. */
-.form { background: var(--sc-surface); border: 1px solid var(--sc-hairline-strong); border-radius: 6px; padding: clamp(1.25rem, 3vw, 2.25rem); }
-.field input, .field select, .field textarea { background: color-mix(in oklab, var(--sc-canvas) 70%, transparent); border: 1px solid var(--sc-hairline-strong); border-radius: 4px; padding: .7rem .8rem; }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--sc-ink); }
-.field label, .field legend { color: var(--sc-ink); }
-
+/* ================================================================ PHONES ==
+   Feedback round 1 (friends reading on phones): small grey type sank into the
+   dark, empty black holds between sections, a form that read as page chrome.
+   Everything here is phone-only; the desktop page stays as it was. */
 @media (max-width: 760px) {
   :root {
+    --sc-canvas:     #131613;
+    --sc-surface:    #1C211C;
+    --sc-ink:        #F3ECE0;
+    --sc-ink-soft:   #C6BEAE;
+    --sc-accent:     #D2453A;
+    --oxblood:       #6E1D19;
+    --ink-faint:     #998F81;
     --sc-t-xs: 0.84rem;
     --sc-t-sm: 0.95rem;
     --sc-t-base: 1.06rem;
   }
-  /* Pinned acts hold a still frame on phones; keep the hold short so no screen goes empty. */
+  body { font-weight: 400; }
+  .title { background: var(--hero-ground); }
+
+  /* Title card: pin the photo, let the copy fade and drift up with the scroll. */
   #title { height: 150vh !important; }
+  .title__stage { position: sticky; top: 0; }
+  .title__copy {
+    opacity: clamp(0, calc((0.9 - var(--sc-p, 0)) * 2.4), 1) !important;
+    transform: translate3d(0, calc(var(--sc-p, 0) * -5vh), 0) !important;
+  }
+  .title__name { animation: tc-surface 1.4s var(--sc-ease-out) .15s both; }
+  .title__copy > * { animation: tc-rise .9s var(--sc-ease-out) both; }
+  .title__copy > :nth-child(1) { animation-delay: .7s; }
+  .title__copy > :nth-child(2) { animation-delay: .9s; }
+  .title__copy > :nth-child(3) { animation-delay: 1.1s; }
+
   #listen { height: 150vh !important; }
   .inter { min-height: 62svh; padding-block: var(--sc-8); }
   .inter--short { min-height: 50svh; }
   .credits, .method { padding-top: var(--sc-8); }
-  .credits__lede { margin-bottom: var(--sc-7); }
+  .credits--spots { padding-bottom: var(--sc-7); }
+  .credits__lede { margin-top: 0; margin-bottom: var(--sc-7); }
   .more .roll .what { font-size: var(--sc-t-sm); }
   .reel__meta small { font-size: .72rem; }
   .contact a { font-size: 0.66rem; }
-}
-@media (max-width: 760px) {
-  .credits--spots { padding-bottom: var(--sc-7); }
-  .credits__lede { margin-top: 0; }
-}
 
-/* Title card entrance: the name surfaces, then the three lines of copy rise in
-   one after another. Opacity/filter only on the name (its transform belongs to
-   the scroll), and the copy's children animate so the cue keeps the wrapper. */
+  /* Booking form reads as a form: one framed panel, boxed fields. */
+  .form { background: var(--sc-surface); border: 1px solid var(--sc-hairline-strong); border-radius: 6px; padding: 1.25rem; }
+  .field input, .field select, .field textarea { background: color-mix(in oklab, var(--sc-canvas) 70%, transparent); border: 1px solid var(--sc-hairline-strong); border-radius: 4px; padding: .7rem .8rem; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--sc-ink); }
+  .field label, .field legend { color: var(--sc-ink); }
+}
 @keyframes tc-surface { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
 @keyframes tc-rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
-.title__name { animation: tc-surface 1.4s var(--sc-ease-out) .15s both; }
-.title__copy > * { animation: tc-rise .9s var(--sc-ease-out) both; }
-.title__copy > :nth-child(1) { animation-delay: .7s; }
-.title__copy > :nth-child(2) { animation-delay: .9s; }
-.title__copy > :nth-child(3) { animation-delay: 1.1s; }
-@media (prefers-reduced-motion: reduce) { .title__name, .title__copy > * { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .title__name, .title__copy > * { animation: none !important; } }
