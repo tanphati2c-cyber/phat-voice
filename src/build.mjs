@@ -104,6 +104,10 @@ function render(L) {
 <meta property="og:title" content="${esc(s.title)}">
 <meta property="og:description" content="${esc(s.desc)}">
 <meta property="og:image" content="https://ngotanphat.com/assets/images/share/${s.ogImage}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="${L === 'en' ? 'en_US' : 'vi_VN'}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0D0B">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/noto-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>

@@ -1,9 +1,9 @@
 {
   "en": {
     "htmlLang": "en",
-    "title": "Ngô Tấn Phát · Vietnamese voice actor and dubbing director",
-    "desc": "Vietnamese voice actor and dubbing director in Ho Chi Minh City. Hear the demo in English and Vietnamese, see the credits, and book a voice project.",
-    "ogImage": "og-en.jpg",
+    "title": "Ngô Tấn Phát · Voice actor, dubbing director and voice coach",
+    "desc": "Vietnamese voice actor, dubbing director and voice coach in Ho Chi Minh City. Hear the demo in English and Vietnamese, see the credits, and book a voice project.",
+    "ogImage": "og-en-2026.jpg",
     "altLangHref": "../vi/",
     "altLangLabel": "Tiếng Việt",
     "altLangCode": "vi",
@@ -84,9 +84,9 @@
   },
   "vi": {
     "htmlLang": "vi",
-    "title": "Ngô Tấn Phát · Diễn viên lồng tiếng và đạo diễn lồng tiếng",
-    "desc": "Diễn viên lồng tiếng và đạo diễn lồng tiếng tại TP. Hồ Chí Minh. Nghe demo tiếng Việt và tiếng Anh, xem các vai đã lồng, và đặt dự án giọng đọc.",
-    "ogImage": "og-vi.jpg",
+    "title": "Ngô Tấn Phát · Diễn viên, đạo diễn lồng tiếng và giảng viên luyện giọng",
+    "desc": "Diễn viên lồng tiếng, đạo diễn lồng tiếng và giảng viên luyện giọng tại TP. Hồ Chí Minh. Nghe demo tiếng Việt và tiếng Anh, xem các vai đã lồng, và đặt dự án giọng đọc.",
+    "ogImage": "og-vi-2026.jpg",
     "altLangHref": "../en/",
     "altLangLabel": "English",
     "altLangCode": "en",
