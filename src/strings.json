@@ -83,7 +83,8 @@
     "fFail": "It did not go through, so your email app is opening with the brief instead.",
     "termsAI": "My voice is not used to train AI or make a voice clone without written consent.",
     "pressH": "In the press",
-    "pressNote": "Vietnamese-language articles."
+    "pressNote": "Vietnamese-language articles.",
+    "logosH": "Brands I have voiced for"
   },
   "vi": {
     "htmlLang": "vi",
@@ -169,6 +170,7 @@
     "fFail": "Chưa gửi được, nên ứng dụng email của bạn sẽ mở kèm brief.",
     "termsAI": "Giọng đọc không được dùng để huấn luyện AI hay nhân bản giọng khi chưa có văn bản đồng ý.",
     "pressH": "Báo chí",
-    "pressNote": ""
+    "pressNote": "",
+    "logosH": "Thương hiệu tôi đã đọc quảng cáo"
   }
 }

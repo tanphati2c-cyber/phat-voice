@@ -601,5 +601,63 @@
       "name": "YouTube",
       "url": "https://www.youtube.com/@phatthesaigonese7947"
     }
+  ],
+  "logos": [
+    {
+      "id": "vivo",
+      "name": "vivo",
+      "w": 343,
+      "h": 96,
+      "scale": 1.16
+    },
+    {
+      "id": "traveloka",
+      "name": "Traveloka",
+      "w": 441,
+      "h": 96,
+      "scale": 1.03
+    },
+    {
+      "id": "th-true-food",
+      "name": "TH true Food",
+      "w": 640,
+      "h": 96,
+      "scale": 0.85
+    },
+    {
+      "id": "oppo",
+      "name": "OPPO",
+      "w": 592,
+      "h": 96,
+      "scale": 0.89
+    },
+    {
+      "id": "lazada",
+      "name": "Lazada",
+      "w": 369,
+      "h": 96,
+      "scale": 1.12
+    },
+    {
+      "id": "kinh-do",
+      "name": "Kinh Đô",
+      "w": 124,
+      "h": 96,
+      "scale": 1.94
+    },
+    {
+      "id": "garuda-food",
+      "name": "Garuda Food",
+      "w": 395,
+      "h": 96,
+      "scale": 1.08
+    },
+    {
+      "id": "lof-kun",
+      "name": "LOF Kun",
+      "w": 172,
+      "h": 96,
+      "scale": 1.64
+    }
   ]
 }

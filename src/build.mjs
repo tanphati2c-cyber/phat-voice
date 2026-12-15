@@ -70,6 +70,7 @@ function render(L) {
     YouTube: '<rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.5v5l4.3-2.5z"/>',
   };
   const social = (D.social || []).map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[x.name] || ''}</svg><span>${esc(x.name)}</span></a></li>`).join('\n          ');
+  const logos = (D.logos || []).map((x) => `<li style="--k:${x.scale}"><img src="../assets/brands/${x.id}.webp" width="${x.w}" height="${x.h}" alt="${esc(x.name)}" loading="lazy" decoding="async"></li>`).join('\n            ');
   const sep = '<span class="sep" aria-hidden="true">·</span>';
   const nw = (x) => (x.length <= 18 ? ' class="nw"' : '');
   const studios = D.studios.map((x) => `<b${nw(x)}>${esc(x)}</b>`).join(sep);
@@ -204,7 +205,13 @@ function render(L) {
         <ul class="spots" data-sc-in data-sc-stagger="50">
             ${spots}
         </ul>
-      </div>
+      </div>${logos ? `
+      <div class="logos" data-sc-in>
+        <h3 class="logos__h">${s.logosH}</h3>
+        <ul class="logos__row">
+            ${logos}
+        </ul>
+      </div>` : ''}
     </div>
   </section>
 
