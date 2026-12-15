@@ -481,15 +481,6 @@
   ],
   "spots": [
     {
-      "id": "bamboo-airways",
-      "name": "Bamboo Airways",
-      "kind": "TVC",
-      "audio": "bamboo-airways.mp3",
-      "video": "bamboo-airways",
-      "len": 30,
-      "kind_vi": "TVC"
-    },
-    {
       "id": "vivo-y39",
       "name": "vivo Y39 5G",
       "kind": "TVC",
@@ -497,15 +488,6 @@
       "video": "vivo-y39",
       "len": 49,
       "kind_vi": "TVC"
-    },
-    {
-      "id": "the-coffee-house",
-      "name": "The Coffee House",
-      "kind": "Brand film",
-      "audio": "the-coffee-house.mp3",
-      "video": "the-coffee-house",
-      "len": 139,
-      "kind_vi": "Phim thương hiệu"
     },
     {
       "id": "th-true-food",
@@ -527,20 +509,42 @@
       "kind_vi": "TVC dọc · 9:16"
     },
     {
+      "id": "bamboo-airways",
+      "name": "Bamboo Airways",
+      "kind": "Spec read · TVC",
+      "audio": "bamboo-airways.mp3",
+      "video": "bamboo-airways",
+      "len": 30,
+      "kind_vi": "Bản đọc mẫu · TVC",
+      "spec": true
+    },
+    {
+      "id": "the-coffee-house",
+      "name": "The Coffee House",
+      "kind": "Spec read · Brand film",
+      "audio": "the-coffee-house.mp3",
+      "video": "the-coffee-house",
+      "len": 139,
+      "kind_vi": "Bản đọc mẫu · Phim thương hiệu",
+      "spec": true
+    },
+    {
       "id": "sting",
       "name": "Sting",
-      "kind": "Commercial",
+      "kind": "Spec read · Commercial",
       "audio": "sting.mp3",
       "len": 31,
-      "kind_vi": "Quảng cáo"
+      "kind_vi": "Bản đọc mẫu · Quảng cáo",
+      "spec": true
     },
     {
       "id": "afic",
       "name": "AFIC",
-      "kind": "Corporate · English",
+      "kind": "Spec read · Corporate · English",
       "audio": "afic-corporate-en.mp3",
       "len": 55,
-      "kind_vi": "Doanh nghiệp · Tiếng Anh"
+      "kind_vi": "Bản đọc mẫu · Doanh nghiệp · Tiếng Anh",
+      "spec": true
     }
   ],
   "studios": [
@@ -562,11 +566,7 @@
     "TH true Food",
     "Kinh Đô",
     "Garuda Food",
-    "LOF Kun",
-    "Bamboo Airways",
-    "The Coffee House",
-    "Sting",
-    "AFIC"
+    "LOF Kun"
   ],
   "press": [
     {
