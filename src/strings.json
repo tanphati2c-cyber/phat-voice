@@ -51,7 +51,7 @@
     "s3h": "Deliver",
     "s3p": "Clean, edited audio within 48 hours, ready to mix.",
     "s4h": "Revise",
-    "s4p": "One round of revisions is included. Fixes to match your original brief are always free.",
+    "s4p": "Two rounds of revisions within 7 days of delivery. Anything I got wrong is always fixed free.",
     "alsoH": "About",
     "alsoP": "Started dubbing in 2006 under director Xuân Tâm and joined Đạt Phi Media in 2013. Studied and worked abroad from 2018 to 2024, then came home to the booth. Now Voice Director at Đạt Phi Media and voice coach at Đạt Phi Academy.",
     "portraitAlt": "Ngô Tấn Phát, studio portrait",
@@ -73,7 +73,7 @@
     "fErrEmail": "Add an email I can reply to.",
     "fErrMsg": "A line about the project helps me quote.",
     "fOk": "Sent. Thank you — I will reply with a quote soon.",
-    "terms": "48-hour delivery · One revision included · Quoted by usage",
+    "terms": "48-hour delivery · Two revisions included · Quoted by usage",
     "footRights": "© 2026 Ngô Tấn Phát",
     "heroAlt": "Ngô Tấn Phát at the microphone, wearing headphones, in a dim studio",
     "titlesNote": "Official English titles and character names. Vietnamese productions keep their original title where no English title was released.",
@@ -81,7 +81,9 @@
     "footRole": "Voice Director at Đạt Phi Media. Voice coach at Đạt Phi Academy.",
     "fSending": "Sending…",
     "fFail": "It did not go through, so your email app is opening with the brief instead.",
-    "termsAI": "My voice is not used to train AI or make a voice clone without written consent."
+    "termsAI": "My voice is not used to train AI or make a voice clone without written consent.",
+    "pressH": "In the press",
+    "pressNote": "Vietnamese-language articles."
   },
   "vi": {
     "htmlLang": "vi",
@@ -135,7 +137,7 @@
     "s3h": "Giao file",
     "s3p": "File đã làm sạch, biên tập xong trong vòng 48 giờ, sẵn sàng để mix.",
     "s4h": "Chỉnh sửa",
-    "s4p": "Miễn phí 1 lần chỉnh sửa. Sửa cho đúng brief ban đầu thì luôn miễn phí.",
+    "s4p": "Miễn phí tối đa 2 lượt sửa trong 7 ngày kể từ khi giao file. Lỗi từ phía tôi luôn được sửa miễn phí.",
     "alsoH": "Đôi nét",
     "alsoP": "Bắt đầu lồng tiếng từ năm 2006 theo đạo diễn Xuân Tâm, gia nhập Đạt Phi Media năm 2013. Du học và làm việc ở nước ngoài từ 2018 đến 2024, rồi trở về với phòng thu. Hiện là đạo diễn lồng tiếng tại Đạt Phi Media và giảng viên luyện giọng tại Đạt Phi Academy.",
     "portraitAlt": "Ngô Tấn Phát, ảnh chân dung studio",
@@ -157,7 +159,7 @@
     "fErrEmail": "Hãy điền email để tôi trả lời.",
     "fErrMsg": "Một dòng về dự án giúp tôi báo giá.",
     "fOk": "Đã gửi. Cảm ơn bạn, tôi sẽ sớm trả lời kèm báo giá.",
-    "terms": "Giao file trong 48 giờ · Miễn phí 1 lần sửa · Báo giá theo phạm vi sử dụng",
+    "terms": "Giao file trong 48 giờ · Miễn phí 2 lượt sửa · Báo giá theo phạm vi sử dụng",
     "footRights": "© 2026 Ngô Tấn Phát",
     "heroAlt": "Ngô Tấn Phát đứng trước micro, đeo tai nghe, trong phòng thu tối",
     "titlesNote": "",
@@ -165,6 +167,8 @@
     "footRole": "Đạo diễn lồng tiếng tại Đạt Phi Media. Giảng viên luyện giọng tại Đạt Phi Academy.",
     "fSending": "Đang gửi…",
     "fFail": "Chưa gửi được, nên ứng dụng email của bạn sẽ mở kèm brief.",
-    "termsAI": "Giọng đọc không được dùng để huấn luyện AI hay nhân bản giọng khi chưa có văn bản đồng ý."
+    "termsAI": "Giọng đọc không được dùng để huấn luyện AI hay nhân bản giọng khi chưa có văn bản đồng ý.",
+    "pressH": "Báo chí",
+    "pressNote": ""
   }
 }

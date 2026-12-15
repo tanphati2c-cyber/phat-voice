@@ -567,5 +567,39 @@
     "The Coffee House",
     "Sting",
     "AFIC"
+  ],
+  "press": [
+    {
+      "outlet": "Thanh Niên",
+      "title": "Nói ra... tiền",
+      "yr": "2015",
+      "url": "https://thanhnien.vn/noi-ra-tien-185477804.htm"
+    },
+    {
+      "outlet": "iDesign",
+      "title": "Hậu trường Việt Sử Kiêu Hùng: góc nhìn cận cảnh về nghề lồng tiếng",
+      "yr": "2018",
+      "url": "https://idesign.vn/eco-art/hau-truong-viet-su-kieu-hung-goc-nhin-can-canh-ve-nghe-long-tieng-50516.html"
+    },
+    {
+      "outlet": "Sài Gòn Giải Phóng",
+      "title": "Ra mắt phim lịch sử diễn họa “Bình Ngô đại chiến”",
+      "yr": "2020",
+      "url": "https://www.sggp.org.vn/ra-mat-phim-lich-su-dien-hoa-binh-ngo-dai-chien-post577876.html"
+    }
+  ],
+  "social": [
+    {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@its.ngotanphat"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/ngotanphatntp"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@phatthesaigonese7947"
+    }
   ]
 }

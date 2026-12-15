@@ -333,6 +333,9 @@ a { color: inherit; }
 .contact { list-style: none; margin: var(--sc-6) 0 0; padding: 0; display: flex; gap: var(--sc-5); flex-wrap: wrap; }
 .contact a { display: flex; flex-direction: column; align-items: center; gap: var(--sc-2); color: var(--sc-ink-soft); text-decoration: none; font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; transition: color .25s; }
 .contact svg { width: 3rem; height: 3rem; padding: .8rem; border: 1px solid var(--sc-hairline); border-radius: 50%; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; transition: border-color .25s; box-sizing: border-box; }
+.contact--social { margin-top: var(--sc-4); }
+.roll--press .who a { color: inherit; text-decoration: underline; text-decoration-color: var(--sc-hairline); text-underline-offset: .2em; }
+.roll--press .who a:hover, .roll--press .who a:focus-visible { text-decoration-color: currentColor; }
 .contact a:hover, .contact a:focus-visible { color: var(--sc-ink); }
 .contact a:hover svg, .contact a:focus-visible svg { border-color: currentColor; }
 .end__mail { margin-top: var(--sc-5); font-size: var(--sc-t-sm); line-height: 1.9; }

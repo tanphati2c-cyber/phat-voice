@@ -63,6 +63,13 @@ function render(L) {
                 ${p.video ? `<button class="btn-line" type="button" data-video="../assets/video/${p.video}.mp4" data-poster="../assets/video/${p.video}.webp" data-title="${esc(p.name)}"${p.vertical ? ' data-vertical="true"' : ''}>${s.watch}<span class="sr"> ${esc(p.name)}</span></button>` : ''}
               </span>
             </li>`).join('\n            ');
+  const press = (D.press || []).map((r) => `<li><span class="who"><a href="${esc(r.url)}" target="_blank" rel="noopener" lang="vi">${esc(r.title)}</a></span><span class="what"><em>${esc(r.outlet)}</em><span class="yr">${r.yr}</span></span></li>`).join('\n            ');
+  const ICON = {
+    TikTok: '<path d="M14 3.5v10.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M14 3.5c.4 2.6 2.2 4.3 5 4.5"/>',
+    Facebook: '<path d="M14.5 20.5v-7h2.4l.4-2.8h-2.8V9c0-.8.3-1.4 1.4-1.4h1.5V5.1c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2h-2.4v2.8h2.4v7"/>',
+    YouTube: '<rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.5v5l4.3-2.5z"/>',
+  };
+  const social = (D.social || []).map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[x.name] || ''}</svg><span>${esc(x.name)}</span></a></li>`).join('\n          ');
   const sep = '<span class="sep" aria-hidden="true">·</span>';
   const nw = (x) => (x.length <= 18 ? ' class="nw"' : '');
   const studios = D.studios.map((x) => `<b${nw(x)}>${esc(x)}</b>`).join(sep);
@@ -229,7 +236,14 @@ function render(L) {
       <div class="block">
         <div class="block__h" data-sc-in><h3>${s.withH}</h3></div>
         <p class="with" data-sc-in>${studios}<span class="sep" aria-hidden="true">·</span>${brands}</p>
-      </div>
+      </div>${press ? `
+
+      <div class="block">
+        <div class="block__h" data-sc-in><h3>${s.pressH}</h3>${s.pressNote ? `<p>${s.pressNote}</p>` : ''}</div>
+        <ul class="roll roll--press" data-sc-in data-sc-stagger="60">
+            ${press}
+        </ul>
+      </div>` : ''}
     </div>
   </section>
 
@@ -273,7 +287,10 @@ function render(L) {
           <li><a href="https://zalo.me/${PHONE.local}" target="_blank" rel="noopener" aria-label="Zalo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/><path d="M9 8.5h4.5L9 13h4.5"/></svg><span>Zalo</span></a></li>
           <li><a href="https://m.me/ngotanphatntp" target="_blank" rel="noopener" aria-label="Messenger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-4.8 0-8.5 3.5-8.5 8 0 2.5 1.2 4.7 3 6.2v2.8l2.7-1.5c.9.3 1.8.4 2.8.4 4.8 0 8.5-3.5 8.5-8s-3.7-8-8.5-8z"/><path d="M7.5 13.5l3-3.2 2 2 3.5-2.3-3 3.2-2-2z"/></svg><span>Messenger</span></a></li>
           <li><a href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.2 8.2c.3-.4.8-.4 1 0l.7 1.5c.1.3 0 .6-.2.8l-.5.5a6 6 0 0 0 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.5.7c.4.2.4.7 0 1-.6.6-1.5 1-2.4.7a8 8 0 0 1-4.9-4.9c-.3-.9.1-1.8.7-2.4z"/></svg><span>WhatsApp</span></a></li>
-        </ul>
+        </ul>${social ? `
+        <ul class="contact contact--social" aria-label="${L === 'en' ? 'Follow' : 'Theo dõi'}">
+          ${social}
+        </ul>` : ''}
         <p class="end__mail"><a href="tel:${PHONE.tel}">${PHONE.show}</a><br><a href="mailto:${M.email}">${M.email}</a></p>
       </div>
       <form class="form" data-book novalidate action="https://formspree.io/f/xqpqjjow" method="POST" data-to="${M.email}" data-sending="${esc(s.fSending)}" data-fail="${esc(s.fFail)}" data-err-name="${esc(s.fErrName)}" data-err-email="${esc(s.fErrEmail)}" data-err-msg="${esc(s.fErrMsg)}" data-ok="${esc(s.fOk)}" data-sc-in>
