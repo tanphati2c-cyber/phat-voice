@@ -486,7 +486,8 @@
       "kind": "TVC",
       "audio": "bamboo-airways.mp3",
       "video": "bamboo-airways",
-      "len": 30
+      "len": 30,
+      "kind_vi": "TVC"
     },
     {
       "id": "vivo-y39",
@@ -494,7 +495,8 @@
       "kind": "TVC",
       "audio": "vivo-y39.mp3",
       "video": "vivo-y39",
-      "len": 49
+      "len": 49,
+      "kind_vi": "TVC"
     },
     {
       "id": "the-coffee-house",
@@ -502,7 +504,8 @@
       "kind": "Brand film",
       "audio": "the-coffee-house.mp3",
       "video": "the-coffee-house",
-      "len": 139
+      "len": 139,
+      "kind_vi": "Phim thương hiệu"
     },
     {
       "id": "th-true-food",
@@ -510,30 +513,34 @@
       "kind": "TVC",
       "audio": "th-true-food.mp3",
       "video": "th-true-food",
-      "len": 16
+      "len": 16,
+      "kind_vi": "TVC"
     },
     {
       "id": "traveloka",
       "name": "Traveloka",
-      "kind": "TVC · 9:16",
+      "kind": "Vertical TVC · 9:16",
       "audio": "traveloka.mp3",
       "video": "traveloka",
       "vertical": true,
-      "len": 16
+      "len": 16,
+      "kind_vi": "TVC dọc · 9:16"
     },
     {
       "id": "sting",
       "name": "Sting",
       "kind": "Commercial",
       "audio": "sting.mp3",
-      "len": 31
+      "len": 31,
+      "kind_vi": "Quảng cáo"
     },
     {
       "id": "afic",
       "name": "AFIC",
       "kind": "Corporate · English",
       "audio": "afic-corporate-en.mp3",
-      "len": 55
+      "len": 55,
+      "kind_vi": "Doanh nghiệp · Tiếng Anh"
     }
   ],
   "studios": [
@@ -555,6 +562,10 @@
     "TH true Food",
     "Kinh Đô",
     "Garuda Food",
-    "LOF Kun"
+    "LOF Kun",
+    "Bamboo Airways",
+    "The Coffee House",
+    "Sting",
+    "AFIC"
   ]
 }

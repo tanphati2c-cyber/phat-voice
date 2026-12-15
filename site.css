@@ -328,6 +328,7 @@ a { color: inherit; }
 .end__wrap { max-width: var(--sc-maxw); margin: 0 auto; width: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sc-9); align-items: start; }
 .end h2 { font-family: var(--sc-font-display); font-size: var(--sc-t-4xl); line-height: .92; letter-spacing: -0.02em; margin: var(--sc-4) 0 var(--sc-5); text-wrap: balance; }
 .end__lede { color: var(--sc-ink-soft); max-width: 36ch; }
+.end__ai { margin-top: var(--sc-2); font-size: var(--sc-t-xs); color: var(--sc-ink); opacity: .75; max-width: 46ch; }
 .end__terms { margin-top: var(--sc-6); font-size: var(--sc-t-sm); color: var(--sc-ink); letter-spacing: .02em; }
 .contact { list-style: none; margin: var(--sc-6) 0 0; padding: 0; display: flex; gap: var(--sc-5); flex-wrap: wrap; }
 .contact a { display: flex; flex-direction: column; align-items: center; gap: var(--sc-2); color: var(--sc-ink-soft); text-decoration: none; font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; transition: color .25s; }

@@ -56,7 +56,7 @@ function render(L) {
   }).join('\n          ');
   const directed = D.directed.map((r) => `<li><span class="who">${esc(L === 'en' ? r.en : r.vi)}</span><span class="what"><em>${esc(L === 'vi' && r.where === 'Cinema' ? 'Chiếu rạp' : r.where)}</em><span class="yr">${r.yr}</span></span></li>`).join('\n            ');
   const spots = D.spots.map((p) => `<li class="spot">
-              <p class="spot__name">${esc(p.name)}<small>${esc(p.kind)}</small></p>
+              <p class="spot__name">${esc(p.name)}<small>${esc(L === 'vi' && p.kind_vi ? p.kind_vi : p.kind)}</small></p>
               <span class="spot__len">${mmss(p.len)}</span>
               <span class="spot__acts">
                 <button class="btn-line" type="button" data-track="${p.id}" data-src="../assets/audio/${p.audio}" data-title="${esc(p.name)}" data-playing="false"><span class="dot" aria-hidden="true"></span>${s.listenAd}<span class="sr"> ${esc(p.name)}</span></button>
@@ -265,7 +265,8 @@ function render(L) {
         <p class="kicker">${s.endKicker}</p>
         <h2>${s.endH}</h2>
         <p class="end__lede">${s.endLede}</p>
-        <p class="end__terms">${s.terms}</p>
+        <p class="end__terms">${s.terms}</p>${s.termsAI ? `
+        <p class="end__ai">${s.termsAI}</p>` : ''}
         <ul class="contact" aria-label="${L === 'en' ? 'Contact' : 'Liên hệ'}">
           <li><a href="mailto:${M.email}" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>Email</span></a></li>
           <li><a href="tel:${PHONE.tel}" aria-label="${L === 'en' ? 'Call' : 'Gọi điện'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg><span>${L === 'en' ? 'Phone' : 'Gọi'}</span></a></li>
