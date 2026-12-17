@@ -56,13 +56,21 @@ function render(L) {
   }).join('\n          ');
   const directed = D.directed.map((r) => `<li><span class="who">${esc(L === 'en' ? r.en : r.vi)}</span><span class="what"><em>${esc(L === 'vi' && r.where === 'Cinema' ? 'Chiếu rạp' : r.where)}</em><span class="yr">${r.yr}</span></span></li>`).join('\n            ');
   const spots = D.spots.map((p) => `<li class="spot">
-              <p class="spot__name">${esc(p.name)}<small>${esc(p.kind)}</small></p>
+              <p class="spot__name">${esc(p.name)}<small>${esc(L === 'vi' && p.kind_vi ? p.kind_vi : p.kind)}</small></p>
               <span class="spot__len">${mmss(p.len)}</span>
               <span class="spot__acts">
                 <button class="btn-line" type="button" data-track="${p.id}" data-src="../assets/audio/${p.audio}" data-title="${esc(p.name)}" data-playing="false"><span class="dot" aria-hidden="true"></span>${s.listenAd}<span class="sr"> ${esc(p.name)}</span></button>
                 ${p.video ? `<button class="btn-line" type="button" data-video="../assets/video/${p.video}.mp4" data-poster="../assets/video/${p.video}.webp" data-title="${esc(p.name)}"${p.vertical ? ' data-vertical="true"' : ''}>${s.watch}<span class="sr"> ${esc(p.name)}</span></button>` : ''}
               </span>
             </li>`).join('\n            ');
+  const press = (D.press || []).map((r) => `<li><span class="who"><a href="${esc(r.url)}" target="_blank" rel="noopener" lang="vi">${esc(r.title)}</a></span><span class="what"><em>${esc(r.outlet)}</em><span class="yr">${r.yr}</span></span></li>`).join('\n            ');
+  const ICON = {
+    TikTok: '<path d="M14 3.5v10.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M14 3.5c.4 2.6 2.2 4.3 5 4.5"/>',
+    Facebook: '<path d="M14.5 20.5v-7h2.4l.4-2.8h-2.8V9c0-.8.3-1.4 1.4-1.4h1.5V5.1c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2h-2.4v2.8h2.4v7"/>',
+    YouTube: '<rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.5v5l4.3-2.5z"/>',
+  };
+  const social = (D.social || []).map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[x.name] || ''}</svg><span>${esc(x.name)}</span></a></li>`).join('\n          ');
+  const logos = (D.logos || []).map((x) => `<li style="--k:${x.scale}"><img src="../assets/brands/${x.id}.webp" width="${x.w}" height="${x.h}" alt="${esc(x.name)}" loading="lazy" decoding="async"></li>`).join('\n            ');
   const sep = '<span class="sep" aria-hidden="true">·</span>';
   const nw = (x) => (x.length <= 18 ? ' class="nw"' : '');
   const studios = D.studios.map((x) => `<b${nw(x)}>${esc(x)}</b>`).join(sep);
@@ -197,7 +205,13 @@ function render(L) {
         <ul class="spots" data-sc-in data-sc-stagger="50">
             ${spots}
         </ul>
-      </div>
+      </div>${logos ? `
+      <div class="logos" data-sc-in>
+        <h3 class="logos__h">${s.logosH}</h3>
+        <ul class="logos__row">
+            ${logos}
+        </ul>
+      </div>` : ''}
     </div>
   </section>
 
@@ -229,7 +243,14 @@ function render(L) {
       <div class="block">
         <div class="block__h" data-sc-in><h3>${s.withH}</h3></div>
         <p class="with" data-sc-in>${studios}<span class="sep" aria-hidden="true">·</span>${brands}</p>
-      </div>
+      </div>${press ? `
+
+      <div class="block">
+        <div class="block__h" data-sc-in><h3>${s.pressH}</h3>${s.pressNote ? `<p>${s.pressNote}</p>` : ''}</div>
+        <ul class="roll roll--press" data-sc-in data-sc-stagger="60">
+            ${press}
+        </ul>
+      </div>` : ''}
     </div>
   </section>
 
@@ -265,14 +286,18 @@ function render(L) {
         <p class="kicker">${s.endKicker}</p>
         <h2>${s.endH}</h2>
         <p class="end__lede">${s.endLede}</p>
-        <p class="end__terms">${s.terms}</p>
+        <p class="end__terms">${s.terms}</p>${s.termsAI ? `
+        <p class="end__ai">${s.termsAI}</p>` : ''}
         <ul class="contact" aria-label="${L === 'en' ? 'Contact' : 'Liên hệ'}">
           <li><a href="mailto:${M.email}" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>Email</span></a></li>
           <li><a href="tel:${PHONE.tel}" aria-label="${L === 'en' ? 'Call' : 'Gọi điện'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg><span>${L === 'en' ? 'Phone' : 'Gọi'}</span></a></li>
           <li><a href="https://zalo.me/${PHONE.local}" target="_blank" rel="noopener" aria-label="Zalo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/><path d="M9 8.5h4.5L9 13h4.5"/></svg><span>Zalo</span></a></li>
           <li><a href="https://m.me/ngotanphatntp" target="_blank" rel="noopener" aria-label="Messenger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-4.8 0-8.5 3.5-8.5 8 0 2.5 1.2 4.7 3 6.2v2.8l2.7-1.5c.9.3 1.8.4 2.8.4 4.8 0 8.5-3.5 8.5-8s-3.7-8-8.5-8z"/><path d="M7.5 13.5l3-3.2 2 2 3.5-2.3-3 3.2-2-2z"/></svg><span>Messenger</span></a></li>
           <li><a href="https://wa.me/${PHONE.wa}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.2 8.2c.3-.4.8-.4 1 0l.7 1.5c.1.3 0 .6-.2.8l-.5.5a6 6 0 0 0 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.5.7c.4.2.4.7 0 1-.6.6-1.5 1-2.4.7a8 8 0 0 1-4.9-4.9c-.3-.9.1-1.8.7-2.4z"/></svg><span>WhatsApp</span></a></li>
-        </ul>
+        </ul>${social ? `
+        <ul class="contact contact--social" aria-label="${L === 'en' ? 'Follow' : 'Theo dõi'}">
+          ${social}
+        </ul>` : ''}
         <p class="end__mail"><a href="tel:${PHONE.tel}">${PHONE.show}</a><br><a href="mailto:${M.email}">${M.email}</a></p>
       </div>
       <form class="form" data-book novalidate action="https://formspree.io/f/xqpqjjow" method="POST" data-to="${M.email}" data-sending="${esc(s.fSending)}" data-fail="${esc(s.fFail)}" data-err-name="${esc(s.fErrName)}" data-err-email="${esc(s.fErrEmail)}" data-err-msg="${esc(s.fErrMsg)}" data-ok="${esc(s.fOk)}" data-sc-in>
