@@ -84,7 +84,9 @@
     "termsAI": "My voice is not used to train AI or make a voice clone without written consent.",
     "pressH": "In the press",
     "pressNote": "Vietnamese-language articles.",
-    "logosH": "Brands I have voiced for"
+    "logosH": "Brands I have voiced for",
+    "quotesH": "What producers say",
+    "platformsH": "Also bookable on"
   },
   "vi": {
     "htmlLang": "vi",
@@ -171,6 +173,8 @@
     "termsAI": "Giọng đọc không được dùng để huấn luyện AI hay nhân bản giọng khi chưa có văn bản đồng ý.",
     "pressH": "Báo chí",
     "pressNote": "",
-    "logosH": "Thương hiệu tôi đã đọc quảng cáo"
+    "logosH": "Thương hiệu tôi đã đọc quảng cáo",
+    "quotesH": "Nhà sản xuất nói gì",
+    "platformsH": "Cũng có thể đặt qua"
   }
 }

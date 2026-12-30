@@ -659,5 +659,18 @@
       "h": 96,
       "scale": 1.64
     }
+  ],
+  "testimonials": [],
+  "platforms": [
+    {
+      "name": "Upwork",
+      "url": "https://www.upwork.com/freelancers/~014b78f3edde19be5e",
+      "live": false
+    },
+    {
+      "name": "Fiverr",
+      "url": "https://www.fiverr.com/ngotanphat",
+      "live": false
+    }
   ]
 }
