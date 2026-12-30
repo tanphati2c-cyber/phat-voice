@@ -71,6 +71,13 @@ function render(L) {
   };
   const social = (D.social || []).map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[x.name] || ''}</svg><span>${esc(x.name)}</span></a></li>`).join('\n          ');
   const logos = (D.logos || []).map((x) => `<li style="--k:${x.scale}"><img src="../assets/brands/${x.id}.webp" width="${x.w}" height="${x.h}" alt="${esc(x.name)}" loading="lazy" decoding="async"></li>`).join('\n            ');
+  // Testimonials render only when data.json holds real, approved quotes (see README).
+  const quotes = (D.testimonials || []).filter((q) => q[`quote_${L}`] || q.quote_vi).map((q) => `<figure class="quote">
+            <blockquote><p>${esc(q[`quote_${L}`] || q.quote_vi)}</p></blockquote>
+            <figcaption><b>${esc(q.name)}</b><span>${esc([q[`role_${L}`] || q.role_vi, q.company].filter(Boolean).join(', '))}</span></figcaption>
+          </figure>`).join('\n          ');
+  // Marketplace links show only once the profile there is ready (live: true).
+  const platforms = (D.platforms || []).filter((x) => x.live).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join('<span class="sep" aria-hidden="true"> · </span>');
   const sep = '<span class="sep" aria-hidden="true">·</span>';
   const nw = (x) => (x.length <= 18 ? ' class="nw"' : '');
   const studios = D.studios.map((x) => `<b${nw(x)}>${esc(x)}</b>`).join(sep);
@@ -211,6 +218,12 @@ function render(L) {
         <ul class="logos__row">
             ${logos}
         </ul>
+      </div>` : ''}${quotes ? `
+      <div class="quotes" data-sc-in>
+        <h3 class="logos__h">${s.quotesH}</h3>
+        <div class="quotes__row">
+          ${quotes}
+        </div>
       </div>` : ''}
     </div>
   </section>
@@ -298,7 +311,8 @@ function render(L) {
         <ul class="contact contact--social" aria-label="${L === 'en' ? 'Follow' : 'Theo dõi'}">
           ${social}
         </ul>` : ''}
-        <p class="end__mail"><a href="tel:${PHONE.tel}">${PHONE.show}</a><br><a href="mailto:${M.email}">${M.email}</a></p>
+        <p class="end__mail"><a href="tel:${PHONE.tel}">${PHONE.show}</a><br><a href="mailto:${M.email}">${M.email}</a></p>${platforms ? `
+        <p class="end__platforms"><span>${s.platformsH}</span> ${platforms}</p>` : ''}
       </div>
       <form class="form" data-book novalidate action="https://formspree.io/f/xqpqjjow" method="POST" data-to="${M.email}" data-sending="${esc(s.fSending)}" data-fail="${esc(s.fFail)}" data-err-name="${esc(s.fErrName)}" data-err-email="${esc(s.fErrEmail)}" data-err-msg="${esc(s.fErrMsg)}" data-ok="${esc(s.fOk)}" data-sc-in>
         <div class="field"><label for="f-name">${s.fName}</label><input id="f-name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></div>
