@@ -391,3 +391,62 @@ writeFileSync(join(root, 'index.html'), `<!doctype html><html lang="en"><head><m
 <body style="background:#0B0D0B;color:#EEE6D8;font-family:system-ui"><p><a href="en/" style="color:inherit">English</a> · <a href="vi/" style="color:inherit">Tiếng Việt</a></p></body></html>
 `);
 console.log('built en/, vi/, index.html');
+
+// Review form: a page sent to clients after a job. Not linked from the site, not indexed.
+// Answers go to the same Formspree inbox as the booking form. Prefill the project with ?p=Brand%20TVC
+const RVW = JSON.parse(readFileSync(join(root, 'src', 'review.json'), 'utf8'));
+for (const L of ['en', 'vi']) {
+  const r = RVW[L];
+  const f = (id, label, opt = {}) => `<div class="field${opt.wide ? ' field--wide' : ''}"><label for="r-${id}">${esc(label)}</label>${opt.area
+    ? `<textarea id="r-${id}" name="${id}"${opt.ph ? ` placeholder="${esc(opt.ph)}"` : ''}${opt.req ? ' required' : ''}></textarea>`
+    : `<input id="r-${id}" name="${id}" type="${opt.type || 'text'}"${opt.ac ? ` autocomplete="${opt.ac}"` : ''}${opt.ph ? ` placeholder="${esc(opt.ph)}"` : ''}${opt.req ? ' required' : ''}>`}${opt.note ? `<p class="form__note">${esc(opt.note)}</p>` : ''}<p class="err" id="re-${id}" aria-live="polite"></p></div>`;
+  const out = join(root, r.path, 'index.html');
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, `<!doctype html>
+<html lang="${L}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(r.title)}</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0D0B">
+<meta property="og:title" content="${esc(r.title)}">
+<meta property="og:description" content="${esc(r.lead)}">
+<meta property="og:image" content="https://ngotanphat.com/assets/images/share/og-${L}-quangcao.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../scrollcraft.css">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="rv">
+<main class="rv__wrap">
+  <header class="rv__top"><a href="../">Ngô Tấn Phát</a><a href="${r.other}" hreflang="${L === 'vi' ? 'en' : 'vi'}">${esc(r.otherLabel)}</a></header>
+  <p class="rv__kicker">${esc(r.kicker)}</p>
+  <h1 class="rv__h">${esc(r.h)}</h1>
+  <p class="rv__lead">${esc(r.lead)}</p>
+  <form class="form rv__form" data-review novalidate action="https://formspree.io/f/xqpqjjow" method="POST" data-to="${esc(M.email)}" data-sending="${esc(r.sending)}" data-ok="${esc(r.ok)}" data-fail="${esc(r.fail)}" data-err-name="${esc(r.errName)}" data-err-quote="${esc(r.errQuote)}" data-err-consent="${esc(r.errConsent)}" data-err-email="${esc(r.errEmail)}">
+    <input type="hidden" name="form" value="review-${L}">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="rv__hp" aria-hidden="true">
+    ${f('name', r.name, { req: true, ac: 'name' })}
+    ${f('project', r.project)}
+    ${f('role', r.role, { ph: r.rolePh, ac: 'organization-title' })}
+    ${f('company', r.company, { ac: 'organization' })}
+    ${f('quote', r.quote, { wide: true, area: true, req: true, ph: r.quotePh })}
+    <fieldset class="field field--wide" id="r-consent"><legend>${esc(r.consent)}</legend>
+      <div class="rv__opts">
+        <label><input type="radio" name="consent" value="full"><span>${esc(r.cFull)}</span></label>
+        <label><input type="radio" name="consent" value="role-only"><span>${esc(r.cRole)}</span></label>
+        <label><input type="radio" name="consent" value="private"><span>${esc(r.cPrivate)}</span></label>
+      </div><p class="err" id="re-consent" aria-live="polite"></p></fieldset>
+    ${f('better', r.better, { wide: true, area: true, note: r.betterNote })}
+    ${f('email', r.email, { wide: true, type: 'email', ac: 'email', note: r.emailNote })}
+    <div class="form__go"><button class="cta" type="submit">${esc(r.send)}</button><p class="form__note">${esc(r.note)}</p></div>
+    <p class="form__ok" role="status" aria-live="polite"></p>
+  </form>
+  <p class="rv__back"><a href="../">${esc(r.back)}</a></p>
+</main>
+<script src="../../review.js"></script>
+</body>
+</html>
+`);
+}
+console.log('built review pages');

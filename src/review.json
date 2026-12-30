@@ -1,0 +1,40 @@
+{
+  "vi": {
+    "path": "vi/nhan-xet", "other": "../../en/review/", "otherLabel": "English",
+    "title": "Gửi nhận xét · Ngô Tấn Phát",
+    "kicker": "Sau dự án",
+    "h": "Cảm ơn bạn đã làm việc cùng tôi.",
+    "lead": "Nếu bạn có hai phút, vài câu nhận xét của bạn giúp khách hàng sau hiểu làm việc với tôi thế nào. Bạn chọn được có đăng hay không, và đăng kèm tên hay giấu tên.",
+    "name": "Họ tên", "role": "Chức danh", "company": "Công ty", "project": "Dự án hoặc thương hiệu",
+    "rolePh": "Producer, đạo diễn, kỹ sư âm thanh…",
+    "quote": "Nhận xét", "quotePh": "Một đến ba câu: làm việc với tôi thế nào, kết quả ra sao.",
+    "better": "Điều tôi nên làm tốt hơn", "betterNote": "Không bắt buộc. Phần này chỉ tôi đọc, không đăng.",
+    "consent": "Cho phép đăng",
+    "cFull": "Đăng kèm tên, chức danh và công ty", "cRole": "Đăng nhưng giấu tên, chỉ ghi chức danh và công ty", "cPrivate": "Không đăng, chỉ gửi riêng cho tôi",
+    "email": "Email", "emailNote": "Không bắt buộc. Để tôi gửi bạn xem trước khi đăng.",
+    "send": "Gửi nhận xét",
+    "note": "Tôi chỉ sửa lỗi chính tả, không đổi ý của bạn. Bạn có thể xin gỡ bất cứ lúc nào.",
+    "errName": "Hãy điền tên của bạn.", "errQuote": "Hãy viết ít nhất một câu.", "errConsent": "Hãy chọn một cách.", "errEmail": "Email này chưa đúng.",
+    "sending": "Đang gửi…", "ok": "Đã nhận. Cảm ơn bạn rất nhiều.", "fail": "Chưa gửi được, nên ứng dụng email của bạn sẽ mở kèm nội dung.",
+    "back": "Về trang chính"
+  },
+  "en": {
+    "path": "en/review", "other": "../../vi/nhan-xet/", "otherLabel": "Tiếng Việt",
+    "title": "Leave a review · Ngô Tấn Phát",
+    "kicker": "After the session",
+    "h": "Thank you for working with me.",
+    "lead": "If you have two minutes, a few words from you help future clients know what working with me is like. You choose whether it is published, and whether your name is shown.",
+    "name": "Your name", "role": "Role", "company": "Company", "project": "Project or brand",
+    "rolePh": "Producer, director, audio engineer…",
+    "quote": "Your review", "quotePh": "One to three sentences: what the session was like, how it turned out.",
+    "better": "What I could do better", "betterNote": "Optional. Only I read this. It is never published.",
+    "consent": "Permission to publish",
+    "cFull": "Publish with my name, role and company", "cRole": "Publish without my name, role and company only", "cPrivate": "Do not publish, this is just for you",
+    "email": "Email", "emailNote": "Optional. So I can show you the final wording before it goes up.",
+    "send": "Send review",
+    "note": "I only fix typos, never your meaning. You can ask me to take it down at any time.",
+    "errName": "Please add your name.", "errQuote": "Please write at least one sentence.", "errConsent": "Please choose one.", "errEmail": "That email does not look right.",
+    "sending": "Sending…", "ok": "Received. Thank you so much.", "fail": "Could not send, so your email app will open with your review.",
+    "back": "Back to the main site"
+  }
+}
