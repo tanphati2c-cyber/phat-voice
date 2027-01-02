@@ -434,7 +434,8 @@
       "vi": "Tiếng yêu này, anh dịch được không?",
       "en": "Can This Love Be Translated?",
       "yr": "2026",
-      "where": "Netflix"
+      "where": "Netflix",
+      "co": true
     },
     {
       "vi": "Kẹo ngọt tình yêu",
@@ -452,7 +453,8 @@
       "vi": "Bạn trai theo yêu cầu",
       "en": "Boyfriend on Demand",
       "yr": "2026",
-      "where": "Netflix"
+      "where": "Netflix",
+      "co": true
     },
     {
       "vi": "Không nơi đâu bằng nhà mình, Snoopy",

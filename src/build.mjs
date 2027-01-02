@@ -54,7 +54,7 @@ function render(L) {
             </details>` : ''}
           </div>`;
   }).join('\n          ');
-  const directed = D.directed.map((r) => `<li><span class="who">${esc(L === 'en' ? r.en : r.vi)}</span><span class="what"><em>${esc(L === 'vi' && r.where === 'Cinema' ? 'Chiếu rạp' : r.where)}</em><span class="yr">${r.yr}</span></span></li>`).join('\n            ');
+  const directed = D.directed.map((r) => `<li><span class="who">${esc(L === 'en' ? r.en : r.vi)}</span><span class="what"><em>${esc(L === 'vi' && r.where === 'Cinema' ? 'Chiếu rạp' : r.where)}</em>${r.co ? ` · ${s.coDirector}` : ''}<span class="yr">${r.yr}</span></span></li>`).join('\n            ');
   const spots = D.spots.map((p) => `<li class="spot">
               <p class="spot__name">${esc(p.name)}<small>${esc(L === 'vi' && p.kind_vi ? p.kind_vi : p.kind)}</small></p>
               <span class="spot__len">${mmss(p.len)}</span>
